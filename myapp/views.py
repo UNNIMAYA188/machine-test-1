@@ -67,6 +67,17 @@ def add_category(request):
         return Response("category added successfully")
     return Response(category_data_obj.errors)
 
+@api_view(['PUT'])
+def update_category(request,id):
+    category_data=Food.objects.get(category_id=id)
+    category_data_obj=CategorySerializer(data=request.data,instance=category_data,partial=False)
+    print(category_data_obj)
+    if category_data_obj.is_valid():
+        category_data_obj.save()
+        return Response("update category succesfully")
+    return Response(category_data_obj.errors)
+
+
 
 
 # Create your views here.
