@@ -57,4 +57,16 @@ def single_category(request,id):
     categoryserializer_obj=CategorySerializer(category_data,Many=True)
     category_json_data=categoryserializer_obj.data
     return Response(category_json_data)
+
+@api_view(['POST'])
+def add_category(request):
+    category_data_obj=CategorySerializer(data=request.data)
+    print(category_data_obj)
+    if category_data_obj.is_valid():
+        category_data_obj.save()
+        return Response("category added successfully")
+    return Response(category_data_obj.errors)
+
+
+
 # Create your views here.
