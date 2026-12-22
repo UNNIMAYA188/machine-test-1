@@ -18,4 +18,13 @@ def single_food(request,id):
     foodserializer_obj=FoodSerializer(food_data,Many=True)
     food_json_data=foodserializer_obj.data
     return Response(food_json_data)
+
+@api_view(['POST'])
+def add_food(request):
+    food_data_obj=FoodSerializer(data=request.data)
+    print(food_data_obj)
+    if food_data_obj.is_valid():
+        food_data_obj.save()
+        return Response("food added successfully")
+    return Response(food_data_obj.errors)
 # Create your views here.
