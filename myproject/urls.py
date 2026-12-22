@@ -16,6 +16,8 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from django.conf import settings
+from django.conf.urls.static import static
 from myapp import views
 
 urlpatterns = [
@@ -31,3 +33,9 @@ urlpatterns = [
     path("delete_food",views.delete_food),
     path("delete_category",views.delete_category)
 ]
+
+if settings.DEBUG:
+    urlpatterns+=static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT
+    )
