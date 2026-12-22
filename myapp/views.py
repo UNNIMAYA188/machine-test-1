@@ -11,4 +11,11 @@ def all_food(request):
     foodserializer_obj=FoodSerializer(food_data,Many=True)
     food_json_data=foodserializer_obj.data
     return Response(food_json_data)
+
+@api_view(['GET'])
+def single_food(request,id):
+    food_data=Food.objects.get(food_id=id)
+    foodserializer_obj=FoodSerializer(food_data,Many=True)
+    food_json_data=foodserializer_obj.data
+    return Response(food_json_data)
 # Create your views here.
