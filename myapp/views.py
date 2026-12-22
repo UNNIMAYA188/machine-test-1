@@ -43,4 +43,12 @@ def delete_food(request,id):
     data=Food.objects.get(food_id=id)
     data.delete()
     return Response("food deleted successfully")
+
+@api_view(['GET'])
+def all_category(request):
+    category_data=Category.objects.all()
+    categoryserializer_obj=CategorySerializer(category_data,Many=True)
+    category_json_data=categoryserializer_obj.data
+    return Response(category_json_data)
+
 # Create your views here.
