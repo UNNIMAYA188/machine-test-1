@@ -53,7 +53,7 @@ def all_category(request):
 
 @api_view(['GET'])
 def single_category(request,id):
-    category_data=Food.objects.get(category_id=id)
+    category_data=Category.objects.get(category_id=id)
     categoryserializer_obj=CategorySerializer(category_data,Many=True)
     category_json_data=categoryserializer_obj.data
     return Response(category_json_data)
@@ -69,7 +69,7 @@ def add_category(request):
 
 @api_view(['PUT'])
 def update_category(request,id):
-    category_data=Food.objects.get(category_id=id)
+    category_data=Category.objects.get(category_id=id)
     category_data_obj=CategorySerializer(data=request.data,instance=category_data,partial=False)
     print(category_data_obj)
     if category_data_obj.is_valid():
@@ -77,6 +77,11 @@ def update_category(request,id):
         return Response("update category succesfully")
     return Response(category_data_obj.errors)
 
+@api_view(['DELETE'])
+def delete_category(request,id):
+    data=Category.objects.get(category_id=id)
+    data.delete()
+    return Response("category deleted successfully")
 
 
 
