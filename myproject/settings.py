@@ -80,7 +80,7 @@ DATABASES = {
         "NAME": "machine_test1",
         "USER":"root",
         "PASSWORD":"root",
-        "HOST":"local host",
+        "HOST":"localhost",
         "PORT":"3306"
     }
 }
