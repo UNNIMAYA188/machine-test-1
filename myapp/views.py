@@ -27,4 +27,15 @@ def add_food(request):
         food_data_obj.save()
         return Response("food added successfully")
     return Response(food_data_obj.errors)
+
+@api_view(['PUT'])
+def update_food(request,id):
+    food_data=Food.objects.get(food_id=id)
+    food_data_obj=FoodSerializer(data=request.data,instance=food_data,partial=False)
+    print(food_data_obj)
+    if food_data_obj.is_valid():
+        food_data_obj.save()
+        return Response("update food succesfully")
+    return Response(food_data_obj.errors)
+
 # Create your views here.
