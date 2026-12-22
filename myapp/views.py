@@ -38,4 +38,9 @@ def update_food(request,id):
         return Response("update food succesfully")
     return Response(food_data_obj.errors)
 
+@api_view(['DELETE'])
+def delete_food(request,id):
+    data=Food.objects.get(food_id=id)
+    data.delete()
+    return Response("food deleted successfully")
 # Create your views here.
